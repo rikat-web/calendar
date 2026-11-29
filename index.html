@@ -45,7 +45,7 @@ dialog{border:1px solid var(--ln);border-radius:10px;background:var(--pn);color:
 dialog::backdrop{background:#0006}
 dialog>*{margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 dialog input[type=text],dialog select,dialog textarea,dialog input[type=date],dialog input[type=time]{background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:6px 8px}
-#ti,#tp,#tz,#th,#nl{width:100%}
+#ti,#tp,#tz,#th{width:100%}.nrow{align-items:center;justify-content:space-between;gap:10px;width:100%}.nrow label{display:flex;align-items:center;gap:8px}
 .dot{width:22px;height:22px;border-radius:50%;cursor:pointer;border:3px solid var(--pn)}.dot.on{outline:2px solid var(--fg)}
 .ic{width:32px;height:32px;padding:0;font-size:16px}.ic.on{border-color:var(--acc);background:var(--hv)}
 .tl{width:100%;justify-content:space-between}
@@ -79,7 +79,7 @@ kbd{font:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--ln);borde
 #cm button{display:flex;justify-content:space-between;gap:22px}#cm small{opacity:.45;font-size:11px;align-self:center}
 #mb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;gap:8px;align-items:center;padding:8px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;box-shadow:0 8px 28px #0004;z-index:60}#mb span{padding:0 6px}
 #pwb .i{width:16px;height:16px;vertical-align:-3px}#pwb.on{background:var(--acc);border-color:var(--acc);color:#fff}
-html[data-mode=pow] .seg,html[data-mode=pow] #add,html[data-mode=pow] #imb{display:none}
+html[data-mode=pow] .top .seg,html[data-mode=pow] #add,html[data-mode=pow] #imb{display:none}
 .pwr{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto;background:var(--pn)}
 .ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:12px 12px 4px}
 .ps>div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--bg)}.ps span{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12px}
@@ -244,7 +244,7 @@ function settings(){
  <label><input type="checkbox" id="hf" ${D.half?'checked':''}> Линии получасов в сетке</label>
  <div>Показывать часы: с <select id="hr1">${[...Array(11).keys()].map(i=>`<option value="${i}"${i==D.hrs.from?' selected':''}>${pad(i)}:00</option>`).join('')}</select> до <select id="hr2">${[...Array(11).keys()].map(i=>i+14).map(i=>`<option value="${i}"${i==D.hrs.to?' selected':''}>${pad(i)}:00</option>`).join('')}</select></div>
  <div style="display:block;width:100%;color:var(--mut);font-size:12px;margin-top:-4px">Задачи вне выбранных часов скрыты в сетке, но остаются в календаре.</div>
- ${FINE&&'Notification' in window?`<label><input type="checkbox" id="nt" ${D.notif.on?'checked':''}> Уведомления о начале задач (только на ПК, пока вкладка открыта)</label><select id="nl" ${D.notif.on?'':'disabled'}>${[[0,'В момент начала'],[5,'За 5 минут'],[10,'За 10 минут'],[15,'За 15 минут'],[30,'За 30 минут']].map(([v,l])=>`<option value="${v}"${v==D.notif.lead?' selected':''}>${l}</option>`).join('')}</select>`:''}
+ ${FINE&&'Notification' in window?`<div class="nrow"><label><input type="checkbox" id="nt" ${D.notif.on?'checked':''}> Уведомления</label><select id="nl" title="За сколько минут до начала задачи" ${D.notif.on?'':'disabled'}>${[[0,'0 мин'],[5,'5 мин'],[10,'10 мин'],[15,'15 мин'],[30,'30 мин']].map(([v,l])=>`<option value="${v}"${v==D.notif.lead?' selected':''}>${l}</option>`).join('')}</select></div>`:''}
  <div><button id="ex">Скачать данные (.json)</button><button id="im2">Загрузить из файла</button>${!FINE&&navigator.share?'<button id="sh">Поделиться копией</button>':''}</div>
  <div><button id="clr" style="color:#d9534f">Очистить задачи</button><button id="clp" style="color:#d9534f">Очистить электроэнергию</button></div>`:stab=='tpl'?`
  <div style="display:block;width:100%">${D.tpl.map(t=>`<div class="tr"><span class="tn">${ic(t.icon,'color:'+COL[t.color])} ${esc(t.title)} · ${t.dur} мин</span><span class="ta"><button class="ib" data-e="${t.id}" title="Редактировать">${ic('pencil')}</button><button class="ib" data-t="${t.id}" title="Удалить">✕</button></span></div>`).join('')||'<div style="color:var(--mut)">Пока пусто.</div>'}</div>
