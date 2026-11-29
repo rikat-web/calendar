@@ -4,9 +4,9 @@
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-192.png">
 <title>календарь.</title>
 <style>
-:root{--bg:#e8e7e5;--pn:#f3f3f2;--fg:#242424;--mut:#74726f;--ln:#dad8d4;--hv:#e6e4e0;--acc:#0f6cbd;color-scheme:light}
-:root[data-theme=dark]{--bg:#1a1b1d;--pn:#222326;--fg:#ececec;--mut:#9a9a9a;--ln:#34363a;--hv:#2b2d31;--acc:#5ab0f5;color-scheme:dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme=auto]{--bg:#1a1b1d;--pn:#222326;--fg:#ececec;--mut:#9a9a9a;--ln:#34363a;--hv:#2b2d31;--acc:#5ab0f5;color-scheme:dark}}
+:root{--bg:#e8e7e5;--pn:#f3f3f2;--fg:#242424;--mut:#74726f;--ln:#dad8d4;--hv:#e6e4e0;--acc:#0f6cbd;--lit:#c98a0b;color-scheme:light}
+:root[data-theme=dark]{--bg:#1a1b1d;--pn:#222326;--fg:#ececec;--mut:#9a9a9a;--ln:#34363a;--hv:#2b2d31;--acc:#5ab0f5;--lit:#f2b83d;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme=auto]{--bg:#1a1b1d;--pn:#222326;--fg:#ececec;--mut:#9a9a9a;--ln:#34363a;--hv:#2b2d31;--acc:#5ab0f5;--lit:#f2b83d;color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:14px/1.3 "Segoe UI Variable","Segoe UI",system-ui,sans-serif}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -78,16 +78,33 @@ kbd{font:inherit;font-size:12px;padding:1px 6px;border:1px solid var(--ln);borde
 .tk .ie{font:inherit;font-weight:700;width:calc(100% - 24px);background:var(--pn);color:var(--fg);border:1px solid var(--c);border-radius:3px;padding:0 3px;margin:0;min-width:0}
 #cm button{display:flex;justify-content:space-between;gap:22px}#cm small{opacity:.45;font-size:11px;align-self:center}
 #mb{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;gap:8px;align-items:center;padding:8px 10px;background:var(--pn);border:1px solid var(--ln);border-radius:12px;box-shadow:0 8px 28px #0004;z-index:60}#mb span{padding:0 6px}
+#pwb .i{width:16px;height:16px;vertical-align:-3px}#pwb.on{background:var(--acc);border-color:var(--acc);color:#fff}
+html[data-mode=pow] .seg,html[data-mode=pow] #add,html[data-mode=pow] #imb{display:none}
+.pwr{flex:1;display:flex;flex-direction:column;min-height:0;overflow:auto;background:var(--pn)}
+.ps{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;padding:12px 12px 4px}
+.ps>div{border:1px solid var(--ln);border-radius:8px;padding:8px 10px;background:var(--bg)}.ps span{display:flex;gap:6px;align-items:center;color:var(--mut);font-size:12px}
+.ps b{display:block;font-size:20px;font-weight:600;margin-top:2px}.ps small{color:var(--mut)}
+.pb{display:flex;justify-content:flex-end;padding:6px 12px}
+.pg{flex:1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr)) 84px;margin:0 12px 12px;border:1px solid var(--ln);border-right:0;border-radius:8px;overflow:hidden;min-height:340px}
+.pg .dn{color:var(--mut);text-align:center;padding:5px;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln)}
+.pc{border:0 solid var(--ln);border-width:0 1px 1px 0;padding:5px;cursor:pointer;min-width:0;display:flex;flex-direction:column;gap:3px}.pc:hover{background:var(--hv)}.pc.o{opacity:.45}
+.pc.td>span{background:var(--acc);color:#fff;border-radius:10px;padding:0 6px;align-self:flex-start}
+.pv{display:flex;justify-content:space-between;gap:4px;font-size:12px}.pv b{color:var(--lit)}.pv i{font-style:normal;color:var(--mut)}
+.bar{height:4px;border-radius:2px;background:color-mix(in srgb,var(--mut) 35%,transparent);overflow:hidden}.bar u{display:block;height:100%;background:var(--lit)}
+.pw{display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 8px;border:0 solid var(--ln);border-width:0 1px 1px 0;background:var(--hv);font-size:12px}.pw b{color:var(--lit)}.pw i{font-style:normal;color:var(--mut)}
+.pf{width:100%}.pl{display:inline-flex;align-items:center;gap:4px;width:44px;font-weight:600}.pl .i{width:20px;height:20px}
+#pon,#pof{width:96px}#pno{width:100%}.bad{border-color:#d9534f!important}
+@media(max-width:700px){.pg{grid-template-columns:repeat(7,minmax(0,1fr)) 48px;margin:0 6px 8px}.pc{padding:2px}.pv{flex-direction:column;gap:0;font-size:10px}.pw{padding:2px;font-size:10px}.ps{grid-template-columns:repeat(2,1fr);padding:8px 8px 2px}.ps b{font-size:17px}}
 </style></head>
 <body>
 <div class="top">
  <button id="td">Сегодня</button><button data-n="-1">‹</button><button data-n="1">›</button>
  <h1 id="tt"></h1>
  <span class="seg"><button data-v="day">День</button><button data-v="week">Неделя</button><button data-v="month">Месяц</button></span>
- <button class="p" id="add" title="Новая задача">+</button><button id="imb" title="Только важное"></button><button id="set" title="Настройки">⚙</button>
+ <button class="p" id="add" title="Новая задача">+</button><button id="imb" title="Только важное"></button><button id="pwb" title="Электроэнергия"></button><button id="set" title="Настройки">⚙</button>
 </div>
 <div id="app"></div>
-<dialog id="dlg"></dialog><dialog id="sdl"></dialog><dialog id="idl"></dialog>
+<dialog id="dlg"></dialog><dialog id="sdl"></dialog><dialog id="idl"></dialog><dialog id="pdl"></dialog>
 <input type="file" id="fi" accept=".json" hidden>
 <script>
 const H=48,COL=['#2b7de9','#2fa36b','#e8912d','#8a5cd0','#d9534f'],DN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
@@ -100,24 +117,27 @@ pencil:'<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>'
 tram:'<rect x="5" y="4" width="14" height="13" rx="3"/><path d="M5 11h14M9 14h.01M15 14h.01M9 21l1.5-4M15 21l-1.5-4M12 4V1.5M8.5 1.5h7"/>',
 bird:'<path d="M20 8l-3-1.5C14 6 12 8 11 10c-1 2.500-3 4-7 4 2 3 5 4 8 3 4-1 6-4 6-7z"/><path d="M16 9.500h.01"/>',
 sprout:'<path d="M12 21V11"/><path d="M12 11C12 7 9 5 5 5c0 4 3 6 7 6z"/><path d="M12 13c0-3 2.500-5 6-5 0 3-2.500 5-6 5z"/>',
+bulbon:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3z"/>',
 star:'<path d="M12 3l2.700 5.600 6.100.9-4.400 4.300 1 6.100L12 17l-5.400 2.900 1-6.100L3.200 9.500l6.100-.9z"/>'};
 const IC=['','cup','book','home','sun','moon','pencil','tram','bird','sprout'];
-const ic=(n,st='')=>P[n]?`<svg class="i" viewBox="0 0 24 24" fill="${n=='star'?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${P[n]}</svg>`:'';
+const ic=(n,st='')=>P[n]?`<svg class="i" viewBox="0 0 24 24" fill="${n=='star'||n=='bulbon'?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="${st}">${P[n]}</svg>`:'';
 const FINE=matchMedia('(pointer:fine)').matches;
 const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),uid=()=>Math.random().toString(36).slice(2,10);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const _ld=Date.prototype.toLocaleDateString;Date.prototype.toLocaleDateString=function(l,o){return _ld.call(this,l,o).replace(/\s?г\.$/,'')};
 const pd=s=>{const[y,m,d]=s.split('-');return new Date(y,m-1,d)},fd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const add=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)},wk=s=>add(s,-((pd(s).getDay()+6)%7));
+const fh=n=>String(+(+n).toFixed(2)).replace('.',','),pn=t=>{t=String(t).trim().replace(',','.');if(!t)return NaN;if(t.includes(':')){const[a,b]=t.split(':');return +a+ +b/60}return +t};
 const tm=m=>pad(m/60|0)+':'+pad(m%60),pm=s=>{const[a,b]=s.split(':');return +a*60+ +b};
 let D;try{D=JSON.parse(localStorage.cal1)}catch(e){}
-D=D||{tasks:[],tpl:[],tz:'auto'};D.theme=D.theme||'auto';const applyTheme=()=>document.documentElement.dataset.theme=D.theme;applyTheme();const applyHalf=()=>document.documentElement.toggleAttribute('data-half',!!D.half);applyHalf();
+D=D||{tasks:[],tpl:[],tz:'auto'};D.theme=D.theme||'auto';D.pow=D.pow||{};const applyTheme=()=>document.documentElement.dataset.theme=D.theme;applyTheme();const applyHalf=()=>document.documentElement.toggleAttribute('data-half',!!D.half);applyHalf();
 const persist=()=>{try{localStorage.cal1=JSON.stringify(D)}catch(e){}};
 let last=JSON.stringify(D.tasks),ud=[],rd=[];
 const save=()=>{const n=JSON.stringify(D.tasks);if(n!=last){ud.push(last);if(ud.length>100)ud.shift();rd=[];last=n}persist()};
 function now(){const p=new Intl.DateTimeFormat('en-CA',{timeZone:D.tz==='auto'?undefined:D.tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()),o={};
  p.forEach(x=>o[x.type]=x.value);return{date:`${o.year}-${o.month}-${o.day}`,min:+o.hour*60+ +o.minute}}
-let view=innerWidth<700?'day':'week',cur=now().date,firstScroll=true,sel=new Set(),anc=null,vd=[],suppress=false,slot=null,multi=false,ed=null,clip=[],onlyImp=false;
+let view=innerWidth<700?'day':'week',cur=now().date,firstScroll=true,sel=new Set(),anc=null,vd=[],suppress=false,slot=null,multi=false,ed=null,clip=[],mode='cal',onlyImp=false;
 
 function blk(k,N,lay){
  const past=k.date<N.date||(k.date==N.date&&k.end<=N.min);
@@ -133,6 +153,7 @@ function layout(list){ // simple side-by-side lanes for overlaps
 function render(){
  const N=now(),app=$('#app'),old=$('#sc')?.scrollTop;document.documentElement.dataset.view=view;if(sel.size)slot=null;else multi=false;mb.style.display=multi?'flex':'none';if(multi)mb.innerHTML=`<span>Выбрано: ${sel.size}</span><button data-a="i">Важное</button><button data-a="d">Удалить</button><button data-a="x">✕</button>`;
  document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v==view));
+ document.documentElement.dataset.mode=mode;if(mode=='pow'){renderPow(N);return}
  const d0=pd(cur);
  if(view=='month'){
   $('#tt').textContent=d0.toLocaleDateString('ru',{month:'long',year:'numeric'});
@@ -151,7 +172,7 @@ function render(){
  app.innerHTML=`<div class="head" style="--n:${days.length}">${hd}</div><div class="scroll" id="sc"><div class="body" style="--n:${days.length}"><div class="gut">${g}</div>${cols}${nl}</div></div>`;
  const ev=D.tasks.filter(k=>days.includes(k.date));$('#sc').scrollTop=firstScroll?Math.max(0,(ev.length?Math.min(...ev.map(k=>k.start))/60-.5:N.min/60-1.5)*H):old;firstScroll=false}
 
-function nav(n){if(view=='month'){const d=pd(cur);d.setDate(1);d.setMonth(d.getMonth()+n);cur=fd(d)}else cur=add(cur,n*(view=='day'?1:7));render()}
+function nav(n){if(view=='month'||mode=='pow'){const d=pd(cur);d.setDate(1);d.setMonth(d.getMonth()+n);cur=fd(d)}else cur=add(cur,n*(view=='day'?1:7));render()}
 document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>nav(+b.dataset.n));
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{view=b.dataset.v;render()});
 $('#td').onclick=()=>{cur=now().date;firstScroll=true;render()};
@@ -200,7 +221,7 @@ app.addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c)return;e.
 const HK=[['Выделить пустую клетку (30 мин)','клик по пустому месту'],['Создать задачу','двойной клик по пустому месту или клик по выделенной клетке'],['Переименовать задачу','двойной клик по задаче'],['Копировать / вставить','<kbd>Ctrl</kbd> + <kbd>C</kbd> / <kbd>V</kbd> (вставка в выделенную пустую клетку)'],['Выделить задачу','клик'],['Выделить несколько','протянуть мышью по задачам'],['Перенести','перетащить выделенное'],
 ['Копировать при переносе','<kbd>Ctrl</kbd> или <kbd>Alt</kbd> при перетаскивании'],['Изменить длительность','потянуть верхний или нижний край'],['Меню задачи','правый клик / долгое нажатие'],
 ['Перейти к другой задаче','<kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd>'],['Добавить к выделению','<kbd>Ctrl</kbd> + <kbd>↑</kbd> / <kbd>↓</kbd>'],['Удалить','<kbd>Delete</kbd>'],
-['Отменить / повторить','<kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>'],['Снять выделение','<kbd>Esc</kbd>'],['Листать период (телефон)','свайп влево или вправо'],['Выделить несколько (телефон)','долгое нажатие → «Выбрать несколько»']];
+['Отменить / повторить','<kbd>Ctrl</kbd> + <kbd>Z</kbd> / <kbd>Y</kbd>'],['Снять выделение','<kbd>Esc</kbd>'],['Режим «Электроэнергия»','кнопка с лампочкой вверху; клик по дню — ввести часы'],['Листать период (телефон)','свайп влево или вправо'],['Выделить несколько (телефон)','долгое нажатие → «Выбрать несколько»']];
 let stab='main',tw=null;
 function settings(){
  const d=$('#sdl'),zs=['auto',...(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):['Europe/Berlin','Europe/Moscow','UTC'])];
@@ -217,9 +238,9 @@ function settings(){
  <select id="tz">${zs.map(z=>`<option value="${z}"${z==D.tz?' selected':''}>${z=='auto'?'Часовой пояс устройства':z}</option>`).join('')}</select>
  <label><input type="checkbox" id="hf" ${D.half?'checked':''}> Линии получасов в сетке</label>
  <div><button id="ex">Скачать данные (.json)</button><button id="im2">Загрузить из файла</button></div>
- <div><button id="clr" style="color:#d9534f">Очистить календарь</button></div>`:stab=='tpl'?`
+ <div><button id="clr" style="color:#d9534f">Очистить задачи</button><button id="clp" style="color:#d9534f">Очистить электроэнергию</button></div>`:stab=='tpl'?`
  <div style="display:block;width:100%">${D.tpl.map(t=>`<div class="tr"><span class="tn">${ic(t.icon,'color:'+COL[t.color])} ${esc(t.title)} · ${t.dur} мин</span><span class="ta"><button class="ib" data-e="${t.id}" title="Редактировать">${ic('pencil')}</button><button class="ib" data-t="${t.id}" title="Удалить">✕</button></span></div>`).join('')||'<div style="color:var(--mut)">Пока пусто.</div>'}</div>
- <div><button id="tnew">+ Новый шаблон</button></div>`:`<div style="display:block;width:100%">${HK.map(([a,b])=>`<div class="hk"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`)+'<button id="cl" class="ib" title="Закрыть" style="position:absolute;right:12px;top:12px">✕</button>'+(stab=='info'?'<div style="display:block;width:100%;text-align:center;font-size:12px;line-height:1.6;opacity:.45">Версия 1.2.1<br>разработано Cro при помощи Claude</div>':'');
+ <div><button id="tnew">+ Новый шаблон</button></div>`:`<div style="display:block;width:100%">${HK.map(([a,b])=>`<div class="hk"><span>${a}</span><span>${b}</span></div>`).join('')}</div>`)+'<button id="cl" class="ib" title="Закрыть" style="position:absolute;right:12px;top:12px">✕</button>'+(stab=='info'?'<div style="display:block;width:100%;text-align:center;font-size:12px;line-height:1.6;opacity:.45">Версия 1.3.0<br>разработано Cro при помощи Claude</div>':'');
  d.onchange=e=>{const i=e.target.id;if(i=='th'){D.theme=e.target.value;applyTheme()}else if(i=='tz'){D.tz=e.target.value}else if(i=='hf'){D.half=e.target.checked;applyHalf()}else return;save();render()};
  d.onclick=e=>{const t=e.target,b=t.closest('button');if(t==d){d.close();return}
   if(tw){const dot=t.closest('.dot'),ib=t.closest('.ic');
@@ -233,7 +254,8 @@ function settings(){
   if(b.dataset.s){stab=b.dataset.s;settings()}
   else if(b.id=='ex'){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(D)],{type:'application/json'}));a.download=`calendar-${now().date}.json`;a.click()}
   else if(b.id=='im2')$('#fi').click();
-  else if(b.id=='clr'){if(confirm('Удалить все задачи из календаря? Шаблоны останутся.\nЛучше сначала скачать резервную копию (.json). Пока страница открыта, действие можно отменить через Ctrl+Z.')){D.tasks=[];sel=new Set();save();render()}}
+  else if(b.id=='clp'){if(confirm('Удалить все записи об электроэнергии? Задачи не затронутся.\nЛучше сначала скачать резервную копию (.json).')){D.pow={};persist();render()}}
+  else if(b.id=='clr'){if(confirm('Удалить все задачи? Шаблоны и данные об электроэнергии останутся.\nЛучше сначала скачать резервную копию (.json). Пока страница открыта, действие можно отменить через Ctrl+Z.')){D.tasks=[];sel=new Set();save();render()}}
   else if(b.id=='cl')d.close();
   else if(b.id=='tnew'){tw={id:uid(),title:'',dur:60,color:0,icon:'',imp:false,isNew:true};settings()}
   else if(b.dataset.e){tw={...D.tpl.find(x=>x.id==b.dataset.e)};settings()}
@@ -244,9 +266,9 @@ $('#fi').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  f.text().then(t=>{let x;try{x=JSON.parse(t);if(!x||typeof x!='object')throw 0}catch(err){alert('Не удалось прочитать файл');return}
   const ft=Array.isArray(x.tasks)?x.tasks:[],fp=Array.isArray(x.tpl)?x.tpl:[];
   const merge=(a,b)=>{const o=new Map(a.map(i=>[i.id,i]));b.forEach(i=>o.set(i.id,i));return[...o.values()]};
-  const fin=rep=>{if(rep){D.tasks=ft;if(x.tpl)D.tpl=fp}else{D.tasks=merge(D.tasks,ft);D.tpl=merge(D.tpl,fp)}sel=new Set();save();render();$('#idl').close();$('#sdl').close()};
-  if(!D.tasks.length){fin(false);return}
-  const d=$('#idl');d.innerHTML=`<b>Загрузка из файла</b><div style="display:block;width:100%;color:var(--mut)">В календаре уже есть задачи: ${D.tasks.length}. В файле: ${ft.length}.</div><div style="width:100%;flex-direction:column;align-items:stretch"><button class="p" id="i1">Заменить всё данными из файла</button><button id="i2">Добавить к имеющемуся</button><button id="i3">Отмена</button></div>`;
+  const fin=rep=>{if(rep){D.tasks=ft;if(x.tpl)D.tpl=fp;if(x.pow)D.pow=x.pow}else{D.tasks=merge(D.tasks,ft);D.tpl=merge(D.tpl,fp);Object.assign(D.pow,x.pow||{})}sel=new Set();save();render();$('#idl').close();$('#sdl').close()};
+  if(!D.tasks.length&&!Object.keys(D.pow).length){fin(false);return}
+  const d=$('#idl');d.innerHTML=`<b>Загрузка из файла</b><div style="display:block;width:100%;color:var(--mut)">В календаре: задач ${D.tasks.length}, дней электроэнергии ${Object.keys(D.pow).length}. В файле: ${ft.length} и ${Object.keys(x.pow||{}).length}.</div><div style="width:100%;flex-direction:column;align-items:stretch"><button class="p" id="i1">Заменить всё данными из файла</button><button id="i2">Добавить к имеющемуся</button><button id="i3">Отмена</button></div>`;
   d.onclick=ev=>{const i=ev.target.id;if(i=='i1')fin(true);else if(i=='i2')fin(false);else if(i=='i3'||ev.target==d)d.close()};d.showModal()})};
 $('#dlg').onclick=e=>{if(e.target==e.currentTarget)e.currentTarget.close()};
 $('#imb').innerHTML=ic('star');$('#imb').onclick=()=>{onlyImp=!onlyImp;$('#imb').classList.toggle('on',onlyImp);render()};
@@ -293,6 +315,7 @@ document.addEventListener('keydown',e=>{
  if(e.key=='Escape'){cm.style.display='none';if(!busy&&(sel.size||slot)){sel=new Set();slot=null;render()}return}
  if((e.ctrlKey||e.metaKey)&&!busy&&view!='month'&&(e.code=='KeyC'||e.code=='KeyV')){e.preventDefault();if(e.code=='KeyC')copySel();else paste();return}
  if((e.ctrlKey||e.metaKey)&&!busy&&(e.code=='KeyZ'||e.code=='KeyY')){e.preventDefault();hist(e.code=='KeyY'||e.shiftKey);return}
+ if(mode=='pow')return;
  if(busy||view=='month'||!sel.size)return;
  if(e.key=='Delete'){delSel();return}
  const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m){e.preventDefault();mvSel(m[0],m[1],e.ctrlKey||e.shiftKey)}});
@@ -326,6 +349,38 @@ function paste(){if(!clip.length||!slot)return;
  const dm=Math.max(-Math.min(...clip.map(x=>x.start)),Math.min(slot.s-b.start,1440-Math.max(...clip.map(x=>x.end))));
  const ns=clip.map(x=>({...x,id:uid(),done:false,start:x.start+dm,end:x.end+dm,date:add(x.date,dd)}));
  D.tasks.push(...ns);sel=new Set(ns.map(x=>x.id));anc=ns[0].id;slot=null;save();render()}
+$('#pwb').innerHTML=ic('bulbon');
+$('#pwb').onclick=()=>{mode=mode=='pow'?'cal':'pow';sel=new Set();slot=null;$('#pwb').classList.toggle('on',mode=='pow');render()};
+function renderPow(N){
+ const d0=pd(cur),y=d0.getFullYear(),mo=d0.getMonth(),ym=`${y}-${pad(mo+1)}-`,dim=new Date(y,mo+1,0).getDate(),off=(pd(ym+'01').getDay()+6)%7,st=add(ym+'01',-off),weeks=Math.ceil((off+dim)/7);
+ $('#tt').textContent='Электроэнергия · '+d0.toLocaleDateString('ru',{month:'long',year:'numeric'});
+ let n=0,on=0,full=0,dark=0;
+ for(let i=1;i<=dim;i++){const r=D.pow[ym+pad(i)];if(r){n++;on+=r.on;if(r.on>=24)full++;if(r.on<=0)dark++}}
+ const of=n*24-on,pc=n?Math.round(on/(n*24)*1000)/10:0,chip=(i,l,v,m)=>`<div><span>${i}${l}</span><b>${v}</b><small>${m}</small></div>`;
+ let h=DN.map(x=>`<div class="dn">${x}</div>`).join('')+'<div class="dn">Нед.</div>';
+ for(let w=0;w<weeks;w++){let so=0,sf=0,sn=0,c='';
+  for(let j=0;j<7;j++){const s=add(st,w*7+j),r=D.pow[s];if(r){so+=r.on;sf+=24-r.on;sn++}
+   c+=`<div class="pc${pd(s).getMonth()!=mo?' o':''}${s==N.date?' td':''}" data-pd="${s}"><span>${pd(s).getDate()}${r&&r.note?' ✎':''}</span>${r?`<div class="pv"><b>+${fh(r.on)}</b><i>−${fh(24-r.on)}</i></div><div class="bar"><u style="width:${r.on/24*100}%"></u></div>`:''}</div>`}
+  h+=c+`<div class="pw">${sn?`<b>+${fh(so)}</b><i>−${fh(sf)}</i>`:''}</div>`}
+ $('#app').innerHTML=`<div class="pwr"><div class="ps">${chip(ic('bulbon','color:var(--lit)'),'Со светом',fh(on)+' ч',fh(pc)+'%')}${chip(ic('bulb'),'Без света',fh(of)+' ч',n?fh(100-pc)+'%':'—')}${chip('','Дней записано',n,'из '+dim)}${chip('','Без отключений',full,'дней')}${chip('','Весь день без света',dark,'дней')}</div><div class="pb"><button id="pclr">Очистить месяц</button></div><div class="pg" style="grid-template-rows:auto repeat(${weeks},minmax(64px,1fr))">${h}</div></div>`}
+function powEdit(s){
+ const r=D.pow[s],d=$('#pdl'),t=pd(s).toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long',year:'numeric'});let last='pon';
+ d.innerHTML=`<b>${t[0].toUpperCase()+t.slice(1)}</b>
+ <div class="pf"><span class="pl">${ic('bulbon','color:var(--lit)')} +</span><input type="text" inputmode="decimal" id="pon" placeholder="часов" value="${r?fh(r.on):''}"> ч со светом</div>
+ <div class="pf"><span class="pl">${ic('bulb')} −</span><input type="text" inputmode="decimal" id="pof" placeholder="часов" value="${r?fh(24-r.on):''}"> ч без света</div>
+ <input type="text" id="pno" placeholder="Заметка, например 21:13–24:00" value="${esc(r&&r.note||'')}">
+ <div class="tl"><span>${r?'<button id="pcl">Очистить день</button>':''}</span><span><button id="pcx">Отмена</button> <button class="p" id="pok">Сохранить</button></span></div>`;
+ d.oninput=e=>{const i=e.target.id;if(i!='pon'&&i!='pof')return;last=i;const v=pn(e.target.value),ok=v>=0&&v<=24;
+  e.target.classList.toggle('bad',e.target.value.trim()!==''&&!ok);$(i=='pon'?'#pof':'#pon').value=ok?fh(24-v):''};
+ d.onkeydown=e=>{if(e.key=='Enter')$('#pok').click()};
+ d.onclick=e=>{const i=e.target.id;if(e.target==d||i=='pcx')d.close();
+  else if(i=='pcl'){delete D.pow[s];persist();d.close();render()}
+  else if(i=='pok'){const on=last=='pof'?24-pn($('#pof').value):pn($('#pon').value);if(!$('#pon').value.trim()&&!$('#pof').value.trim()){d.close();return}
+   if(!(on>=0&&on<=24))return;const note=$('#pno').value.trim();D.pow[s]=note?{on:+on.toFixed(4),note}:{on:+on.toFixed(4)};persist();d.close();render()}};
+ d.showModal();$(r?'#pon':'#pon').focus()}
+app.addEventListener('click',e=>{if(mode!='pow')return;const c=e.target.closest('[data-pd]');if(c){powEdit(c.dataset.pd);return}
+ if(e.target.closest('#pclr')){const d0=pd(cur),p=`${d0.getFullYear()}-${pad(d0.getMonth()+1)}-`;
+  if(confirm('Очистить записи об электроэнергии за этот месяц?')){Object.keys(D.pow).filter(k=>k.startsWith(p)).forEach(k=>delete D.pow[k]);persist();render()}}});
 let lp,menuT=0,sx=0,sy=0;
 app.addEventListener('pointerdown',e=>{
  if(e.pointerType=='mouse')return;const t=e.target.closest('.tk');if(!t||e.target.closest('.rz'))return;
